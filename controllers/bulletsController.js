@@ -2,7 +2,11 @@ const db = require("../db/queries");
 
 async function getBulletsPage(req, res) {
   const bullets = await db.getAllBullets();
-  res.render("bullets", { title: "Bullets", bullets: bullets });
+  res.render("inventory", {
+    title: "Bullets",
+    category: "bullet",
+    inventoryItems: bullets,
+  });
 }
 
 function getBulletForm(req, res) {

@@ -2,7 +2,11 @@ const db = require("../db/queries");
 
 async function getAccessoriesPage(req, res) {
   const accessories = await db.getAllAccessories();
-  res.render("accessories", { title: "Accessories", accessories: accessories });
+  res.render("inventory", {
+    title: "Accessories",
+    category: "accessory",
+    inventoryItems: accessories,
+  });
 }
 
 function getAccessoriesForm(req, res) {

@@ -2,7 +2,11 @@ const db = require("../db/queries");
 
 async function getWeaponsPage(req, res) {
   const weapons = await db.getAllWeapons();
-  res.render("weapons", { title: "Weapons", weapons: weapons });
+  res.render("inventory", {
+    title: "Weapons",
+    category: "weapon",
+    inventoryItems: weapons,
+  });
 }
 
 function getWeaponsForm(req, res) {

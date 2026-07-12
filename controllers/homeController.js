@@ -1,5 +1,5 @@
 function getHomePage(req, res) {
-  res.render("home");
+  res.render("home", { title: "Landing Page" });
 }
 
 module.exports = {
