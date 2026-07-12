@@ -1,13 +1,13 @@
 const { Router } = require("express");
 const weaponsRouter = Router();
-const shopController = require("../controllers/shopController");
+const weaponsController = require("../controllers/weaponsController");
 
-weaponsRouter.get("/", shopController.getWeaponsPage);
+weaponsRouter.get("/", weaponsController.getWeaponsPage);
 
-weaponsRouter.get("/new", shopController.getWeaponForm);
+weaponsRouter.get("/new", weaponsController.getWeaponsForm);
 
-weaponsRouter.post("/new", shopController.addNewWeapon);
+weaponsRouter.post("/new", weaponsController.addNewWeapon);
 
-weaponsRouter.get("/:weaponId", shopController.getWeaponDetails);
+weaponsRouter.get("/:weaponId", weaponsController.getWeaponDetails);
 
 module.exports = weaponsRouter;
