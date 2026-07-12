@@ -1,13 +1,13 @@
 const { Router } = require("express");
 const bulletsRouter = Router();
-const shopController = require("../controllers/shopController");
+const bulletsController = require("../controllers/bulletsController");
 
-bulletsRouter.get("/", shopController.getBulletsPage);
+bulletsRouter.get("/", bulletsController.getBulletsPage);
 
-bulletsRouter.get("/new", shopController.getBulletForm);
+bulletsRouter.get("/new", bulletsController.getBulletForm);
 
-bulletsRouter.post("/new", shopController.addNewBullet);
+bulletsRouter.post("/new", bulletsController.addNewBullet);
 
-bulletsRouter.get("/:bulletId", shopController.getBulletDetails);
+bulletsRouter.get("/:bulletId", bulletsController.getBulletDetails);
 
 module.exports = bulletsRouter;
