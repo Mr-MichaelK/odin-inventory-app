@@ -1,13 +1,16 @@
 const { Router } = require("express");
 const accessoriesRouter = Router();
-const shopController = require("../controllers/shopController");
+const accessoriesController = require("../controllers/accessoriesController");
 
-accessoriesRouter.get("/", shopController.getAccessoriesPage);
+accessoriesRouter.get("/", accessoriesController.getAccessoriesPage);
 
-accessoriesRouter.get("/new", shopController.getAccessoriesForm);
+accessoriesRouter.get("/new", accessoriesController.getAccessoriesForm);
 
-accessoriesRouter.post("/new", shopController.addNewAccessory);
+accessoriesRouter.post("/new", accessoriesController.addNewAccessory);
 
-accessoriesRouter.get("/:accessoryId", shopController.getAccessoryDetails);
+accessoriesRouter.get(
+  "/:accessoryId",
+  accessoriesController.getAccessoryDetails,
+);
 
 module.exports = accessoriesRouter;
