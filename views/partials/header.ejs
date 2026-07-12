@@ -1,0 +1,8 @@
+<header>
+    <div><%= title %></div>
+    <nav>
+        <% links.forEach(link => { %>
+            <a href="<%= link.route %>"><%= link.title %></a>
+        <% }) %>
+    </nav>
+</header>

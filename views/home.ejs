@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing Page | Shooties</title>
+  </head>
+  <body>
+    <%- include('partials/header', { 
+        title: "Shooties: Your Shop, Your Place",
+        links: [
+            { title: "Weapons", route: "/weapons" }, 
+            { title: "Bullets", route: "/bullets" }, 
+            { title: "Accessories", route: "/accessories" }
+        ], 
+    }) %>
+    <article>
+      <h1>Shooties</h1>
+      <section>
+        <h2>Your Weapon, Your Choice</h2>
+        <p>
+          Whether you want to slap a suppressor on your firearm or buy your
+          favorite weapon accessories, <b>Shooties</b> is here for you.
+        </p>
+      </section>
+
+      <section>
+        <h2>We Have What You Need</h2>
+        <p>
+          Here at <b>Shooties</b>, you can find whatever weapon your heart
+          desires. Whether it's a weapon, a box of bullets, or some new
+          accessories, <b>Shooties</b> has your back.
+        </p>
+      </section>
+
+      <section>
+        <h2>Don't Stop Coming By</h2>
+        <p>
+          At <b>Shooties</b>, we get fresh stock every other day. So, pay us a
+          visit every now and then and you might find something that catches
+          your eye.
+        </p>
+      </section>
+    </article>
+    <%- include('partials/footer') %>
+  </body>
+</html>

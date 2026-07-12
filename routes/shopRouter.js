@@ -3,9 +3,9 @@ const shopRouter = Router();
 const weaponsRouter = require("./weaponsRouter");
 const bulletsRouter = require("./bulletsRouter");
 const accessoriesRouter = require("./accessoriesRouter");
-const shopController = require("../controllers/shopController");
+const homeController = require("../controllers/homeController");
 
-shopRouter.get("/", shopController.getHomePage);
+shopRouter.get("/", homeController.getHomePage);
 
 shopRouter.use("/weapons", weaponsRouter);
 
