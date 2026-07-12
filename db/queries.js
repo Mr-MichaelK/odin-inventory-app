@@ -1,0 +1,74 @@
+const pool = require("./pool");
+const Weapon = require("../models/Weapon");
+const Bullet = require("../models/Bullet");
+const Accessory = require("../models/Accessory");
+
+async function getAllWeapons() {
+  const { rows } = await pool.query("SELECT * FROM weapons;");
+  return Weapon.mapMany(rows);
+}
+
+async function getAllBullets() {
+  const { rows } = await pool.query("SELECT * FROM bullets;");
+  return Bullet.mapMany(rows);
+}
+
+async function getAllAccessories() {
+  const { rows } = await pool.query("SELECT * FROM accessories;");
+  return Accessory.mapMany(rows);
+}
+
+async function insertNewWeapon({ name, type, price, amount }) {
+  await pool.query(
+    "INSERT INTO weapons (name, type, price, amount) VALUES ($1, $2, $3, $4);",
+    [name, type, price, amount],
+  );
+}
+
+async function insertNewBullet({ name, pricePerBullet, amount }) {
+  await pool.query(
+    "INSERT INTO bullets (name, price_per_bullet, amount) VALUES ($1, $2, $3);",
+    [name, pricePerBullet, amount],
+  );
+}
+
+async function insertNewAccessory({ name, type, price, amount }) {
+  await pool.query(
+    "INSERT INTO accessories (name, type, price, amount) VALUES ($1, $2, $3, $4);",
+    [name, type, price, amount],
+  );
+}
+
+async function getWeaponById(id) {
+  const { rows } = await pool.query("SELECT * FROM weapons WHERE id = $1;", [
+    id,
+  ]);
+  return new Weapon(rows[0]);
+}
+
+async function getBulletById(id) {
+  const { rows } = await pool.query("SELECT * FROM bullets WHERE id = $1;", [
+    id,
+  ]);
+  return new Bullet(rows[0]);
+}
+
+async function getAccessoryById(id) {
+  const { rows } = await pool.query(
+    "SELECT * FROM accessories WHERE id = $1;",
+    [id],
+  );
+  return new Accessory(rows[0]);
+}
+
+module.exports = {
+  getAllWeapons,
+  getAllBullets,
+  getAllAccessories,
+  insertNewWeapon,
+  insertNewBullet,
+  insertNewAccessory,
+  getWeaponById,
+  getBulletById,
+  getAccessoryById,
+};
