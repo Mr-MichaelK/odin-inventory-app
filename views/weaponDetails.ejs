@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Shooties</title>
+</head>
+<body>
+    <%- include('partials/header', { 
+        title: "Shooties: Your Shop, Your Place",
+        links: [
+            { title: "Home", route: "/" },
+            { title: "Weapons", route: "/weapons" }, 
+            { title: "Bullets", route: "/bullets" }, 
+            { title: "Accessories", route: "/accessories" }
+        ], 
+    }) %>
+
+    <main class="main-content">
+        <div class="detail-container">
+            <header class="detail-header">
+                <span class="category-tag"><%= weapon.type %></span>
+                <h1 class="item-title"><%= weapon.name %></h1>
+            </header>
+
+            <div class="detail-layout">
+                <article class="spec-card">
+                    <h2 class="visually-hidden">Technical Specifications</h2>
+                    
+                    <div class="spec-grid">
+                        <div class="spec-group">
+                            <span class="spec-label">Class Category</span>
+                            <p class="spec-value"><%= weapon.type %></p>
+                        </div>
+
+                        <div class="spec-group">
+                            <span class="spec-label">Unit Pricing</span>
+                            <p class="spec-value price-highlight"><%= weapon.getFormattedPrice() %></p>
+                        </div>
+
+                        <div class="spec-group">
+                            <span class="spec-label">Vault Availability</span>
+                            <p class="spec-value <%= weapon.amount === 0 ? 'out-of-stock' : '' %>">
+                                <%= weapon.amount %> Units Secure
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="action-sidebar">
+                    <div class="status-banner">
+                        <h3>Inventory Management</h3>
+                        <p class="status-desc">Review specifications carefully before modifying database values or deploying stock changes.</p>
+                    </div>
+
+                    <div class="admin-actions">
+                        <a href="/weapons/<%= weapon.id %>/edit" class="btn btn-secondary">Modify Records</a>
+                        <form action="/weapons/<%= weapon.id %>/delete" method="POST" class="inline-form">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this asset from Shooties registry?')">
+                                Decommission Item
+                            </button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+            
+            <footer class="detail-navigation">
+                <a href="/weapons" class="back-link">← Return to Weapons Armory</a>
+            </footer>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

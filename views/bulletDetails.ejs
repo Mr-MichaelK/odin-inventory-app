@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Shooties</title>
+</head>
+<body>
+    <%- include('partials/header', { 
+        title: "Shooties: Your Shop, Your Place",
+        links: [
+            { title: "Home", route: "/" },
+            { title: "Weapons", route: "/weapons" }, 
+            { title: "Bullets", route: "/bullets" }, 
+            { title: "Accessories", route: "/accessories" }
+        ], 
+    }) %>
+
+    <main class="main-content">
+        <div class="detail-container">
+            <header class="detail-header">
+                <span class="category-tag munitions-tag">Munitions</span>
+                <h1 class="item-title"><%= bullet.name %></h1>
+            </header>
+
+            <div class="detail-layout">
+                <article class="spec-card">
+                    <h2 class="visually-hidden">Ammunition Manifest</h2>
+                    
+                    <div class="spec-grid">
+                        <div class="spec-group">
+                            <span class="spec-label">Caliber / Round Class</span>
+                            <p class="spec-value"><%= bullet.name %></p>
+                        </div>
+
+                        <div class="spec-group">
+                            <span class="spec-label">Price Per Round</span>
+                            <p class="spec-value price-highlight"><%= bullet.getFormattedPrice() %></p>
+                        </div>
+
+                        <div class="spec-group">
+                            <span class="spec-label">Total Loose Rounds</span>
+                            <p class="spec-value <%= bullet.amount === 0 ? 'out-of-stock' : '' %>">
+                                <%= bullet.amount %> Rounds Counted
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="action-sidebar">
+                    <div class="status-banner">
+                        <h3>Munitions Ledger</h3>
+                        <p class="status-desc">Adjust baseline pricing weights per round or report bulk box breakdown changes here.</p>
+                    </div>
+
+                    <div class="admin-actions">
+                        <a href="/bullets/<%= bullet.id %>/edit" class="btn btn-secondary">Modify Records</a>
+                        <form action="/bullets/<%= bullet.id %>/delete" method="POST" class="inline-form">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Purge this caliber tier from Shooties supply list?')">
+                                Decommission Item
+                            </button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+            
+            <footer class="detail-navigation">
+                <a href="/bullets" class="back-link">← Return to Munitions Vault</a>
+            </footer>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

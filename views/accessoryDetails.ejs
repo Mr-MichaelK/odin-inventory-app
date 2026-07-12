@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Shooties</title>
+</head>
+<body>
+    <%- include('partials/header', { 
+        title: "Shooties: Your Shop, Your Place",
+        links: [
+            { title: "Home", route: "/" },
+            { title: "Weapons", route: "/weapons" }, 
+            { title: "Bullets", route: "/bullets" }, 
+            { title: "Accessories", route: "/accessories" }
+        ], 
+    }) %>
+
+    <main class="main-content">
+        <div class="detail-container">
+            <header class="detail-header">
+                <span class="category-tag attachment-tag"><%= accessory.type %></span>
+                <h1 class="item-title"><%= accessory.name %></h1>
+            </header>
+
+            <div class="detail-layout">
+                <article class="spec-card">
+                    <h2 class="visually-hidden">Hardware Specifications</h2>
+                    
+                    <div class="spec-grid">
+                        <div class="spec-group">
+                            <span class="spec-label">Accessory Type</span>
+                            <p class="spec-value"><%= accessory.type %></p>
+                        </div>
+
+                        <div class="spec-group">
+                            <span class="spec-label">Cost per Unit</span>
+                            <p class="spec-value price-highlight"><%= accessory.getFormattedPrice() %></p>
+                        </div>
+
+                        <div class="spec-group">
+                            <span class="spec-label">Stockroom Inventory</span>
+                            <p class="spec-value <%= accessory.amount === 0 ? 'out-of-stock' : '' %>">
+                                <%= accessory.amount %> Units Available
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="action-sidebar">
+                    <div class="status-banner">
+                        <h3>Hardware Registry</h3>
+                        <p class="status-desc">Update accessory specifications, pricing structures, or attachment classification tags.</p>
+                    </div>
+
+                    <div class="admin-actions">
+                        <a href="/accessories/<%= accessory.id %>/edit" class="btn btn-secondary">Modify Records</a>
+                        <form action="/accessories/<%= accessory.id %>/delete" method="POST" class="inline-form">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Remove this hardware asset from Shooties log?')">
+                                Decommission Item
+                            </button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+            
+            <footer class="detail-navigation">
+                <a href="/accessories" class="back-link">← Return to Accessories Bay</a>
+            </footer>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
