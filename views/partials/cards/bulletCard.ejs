@@ -1,0 +1,12 @@
+<div class="card bullet-card">
+  <h3><%= item.name %></h3>
+
+  <div class="card-details">
+    <p class="price">
+      Per Round: <strong><%= item.getFormattedPrice() %></strong>
+    </p>
+    <p class="stock">Total Count: <span><%= item.amount %> rounds</span></p>
+  </div>
+
+  <a href="/bullets/<%= item.id %>" class="btn btn-view">View Details</a>
+</div>
