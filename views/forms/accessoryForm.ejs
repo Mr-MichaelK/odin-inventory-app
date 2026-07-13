@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Shooties</title>
+</head>
+<body>
+    <%- include('../partials/header', { 
+        title: "Shooties: Your Shop, Your Place",
+        links: [
+            { title: "Home", route: "/" },
+            { title: "Weapons", route: "/weapons" }, 
+            { title: "Bullets", route: "/bullets" }, 
+            { title: "Accessories", route: "/accessories" }
+        ], 
+    }) %>
+    <form action="<%= mode === 'edit' ? '/accessories/edit/' + locals.accessory.id : '/accessories/add' %>" method="POST">        
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" placeholder="Accessory Name" value=<%= locals.accessory ? accessory.name : "" %>>
+        <label for="type">Accessory type:</label>
+        <select id="type" name="type">
+            <option value="Optic">Optic</option>
+            <option value="Gear">Gear</option>
+            <option value="Magazine">Magazine</option>
+            <option value="Attachement">Attachement</option>
+        </select>
+        <label for="price">Price:</label>
+        <input type="number" name="price" id="price" value=<%= locals.accessory ? accessory.price : "" %>>
+        <label for="amount">Amount:</label>
+        <input type="number" name="amount" id="amount" value=<%= locals.accessory ? accessory.amount : "" %>>
+        <button type="submit">Submit</button>
+    </form>
+    <%- include('../partials/footer') %>
+</body>
+</html>

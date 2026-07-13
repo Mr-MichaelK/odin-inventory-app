@@ -13,4 +13,19 @@ accessoriesRouter.get(
   accessoriesController.getAccessoryDetails,
 );
 
+accessoriesRouter.get(
+  "/edit/:accessoryId",
+  accessoriesController.getEditAccessoriesForm,
+);
+
+accessoriesRouter.post(
+  "/edit/:accessoryId",
+  accessoriesController.editAccessory,
+);
+
+accessoriesRouter.post(
+  "/delete/:accessoryId",
+  accessoriesController.deleteAccessory,
+);
+
 module.exports = accessoriesRouter;
