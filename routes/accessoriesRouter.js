@@ -4,9 +4,9 @@ const accessoriesController = require("../controllers/accessoriesController");
 
 accessoriesRouter.get("/", accessoriesController.getAccessoriesPage);
 
-accessoriesRouter.get("/new", accessoriesController.getAccessoriesForm);
+accessoriesRouter.get("/add", accessoriesController.getAccessoriesForm);
 
-accessoriesRouter.post("/new", accessoriesController.addNewAccessory);
+accessoriesRouter.post("/add", accessoriesController.addNewAccessory);
 
 accessoriesRouter.get(
   "/:accessoryId",

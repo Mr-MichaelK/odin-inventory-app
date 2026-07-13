@@ -4,10 +4,16 @@ const bulletsController = require("../controllers/bulletsController");
 
 bulletsRouter.get("/", bulletsController.getBulletsPage);
 
-bulletsRouter.get("/new", bulletsController.getBulletForm);
+bulletsRouter.get("/add", bulletsController.getBulletForm);
 
-bulletsRouter.post("/new", bulletsController.addNewBullet);
+bulletsRouter.post("/add", bulletsController.addNewBullet);
 
 bulletsRouter.get("/:bulletId", bulletsController.getBulletDetails);
+
+bulletsRouter.get("/edit/:bulletId", bulletsController.getEditBulletsForm);
+
+bulletsRouter.post("/edit/:bulletId", bulletsController.editBullet);
+
+bulletsRouter.post("/delete/:bulletId", bulletsController.deleteBullet);
 
 module.exports = bulletsRouter;

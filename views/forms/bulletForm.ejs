@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Shooties</title>
+</head>
+<body>
+    <%- include('../partials/header', { 
+        title: "Shooties: Your Shop, Your Place",
+        links: [
+            { title: "Home", route: "/" },
+            { title: "Weapons", route: "/weapons" }, 
+            { title: "Bullets", route: "/bullets" }, 
+            { title: "Accessories", route: "/accessories" }
+        ], 
+    }) %>
+    <form action="<%= mode === 'edit' ? '/bullets/edit/' + locals.bullet.id : '/bullets/add' %>" method="POST">        
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" placeholder="Bullet Name" value=<%= locals.bullet ? bullet.name : "" %>>
+        <label for="pricePerBullet">Price Per Bullet:</label>
+        <input type="number" name="pricePerBullet" id="pricePerBullet" step="0.01" value=<%= locals.bullet ? bullet.pricePerBullet : "" %>>
+        <label for="amount">Amount:</label>
+        <input type="number" name="amount" id="amount" value=<%= locals.bullet ? bullet.amount : "" %>>
+        <button type="submit">Submit</button>
+    </form>
+    <%- include('../partials/footer') %>
+</body>
+</html>

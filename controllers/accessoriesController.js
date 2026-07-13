@@ -10,7 +10,7 @@ async function getAccessoriesPage(req, res) {
 }
 
 function getAccessoriesForm(req, res) {
-  res.render("forms/accessoriesForm");
+  res.render("forms/accessoryForm");
 }
 
 async function addNewAccessory(req, res) {
