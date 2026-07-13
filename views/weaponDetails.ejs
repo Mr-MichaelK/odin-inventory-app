@@ -54,8 +54,8 @@
                     </div>
 
                     <div class="admin-actions">
-                        <a href="/weapons/<%= weapon.id %>/edit" class="btn btn-secondary">Modify Records</a>
-                        <form action="/weapons/<%= weapon.id %>/delete" method="POST" class="inline-form">
+                        <a href="/weapons/edit/<%= weapon.id %>" class="btn btn-secondary">Modify Records</a>
+                        <form action="/weapons/delete/<%= weapon.id %>" method="POST" class="inline-form">
                             <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this asset from Shooties registry?')">
                                 Decommission Item
                             </button>

@@ -4,10 +4,16 @@ const weaponsController = require("../controllers/weaponsController");
 
 weaponsRouter.get("/", weaponsController.getWeaponsPage);
 
-weaponsRouter.get("/new", weaponsController.getWeaponsForm);
+weaponsRouter.get("/add", weaponsController.getWeaponsForm);
 
-weaponsRouter.post("/new", weaponsController.addNewWeapon);
+weaponsRouter.post("/add", weaponsController.addNewWeapon);
 
 weaponsRouter.get("/:weaponId", weaponsController.getWeaponDetails);
+
+weaponsRouter.get("/edit/:weaponId", weaponsController.getEditWeaponsForm);
+
+weaponsRouter.post("/edit/:weaponId", weaponsController.editWeapon);
+
+weaponsRouter.post("/delete/:weaponId", weaponsController.deleteWeapon);
 
 module.exports = weaponsRouter;

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Shooties</title>
+</head>
+<body>
+    <%- include('../partials/header', { 
+        title: "Shooties: Your Shop, Your Place",
+        links: [
+            { title: "Home", route: "/" },
+            { title: "Weapons", route: "/weapons" }, 
+            { title: "Bullets", route: "/bullets" }, 
+            { title: "Accessories", route: "/accessories" }
+        ], 
+    }) %>
+    <form action="<%= mode === 'edit' ? '/weapons/edit/' + locals.weapon.id : '/weapons/add' %>" method="POST">        
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" placeholder="Weapon Name" value=<%= locals.weapon ? weapon.name : "" %>>
+        <label for="type">Weapon type:</label>
+        <select id="type" name="type">
+            <option value="Pistol">Pistol</option>
+            <option value="Submachine Gun">Submachine Gun</option>
+            <option value="Assault Rifle">Assault Rifle</option>
+            <option value="Shotgun">Shotgun</option>
+            <option value="Sniper Rifle">Sniper Rifle</option>
+        </select>
+        <label for="price">Price:</label>
+        <input type="number" name="price" id="price" value=<%= locals.weapon ? weapon.price : "" %>>
+        <label for="amount">Amount:</label>
+        <input type="number" name="amount" id="amount" value=<%= locals.weapon ? weapon.amount : "" %>>
+        <button type="submit">Submit</button>
+    </form>
+    <%- include('../partials/footer') %>
+</body>
+</html>

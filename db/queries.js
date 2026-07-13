@@ -61,6 +61,39 @@ async function getAccessoryById(id) {
   return new Accessory(rows[0]);
 }
 
+async function updateWeapon(id, { name, type, price, amount }) {
+  await pool.query(
+    "UPDATE weapons SET name = $1, type = $2, price = $3, amount = $4 WHERE id = $5;",
+    [name, type, price, amount, id],
+  );
+}
+
+async function updateBullet(id, { name, pricePerBullet, amount }) {
+  await pool.query(
+    "UPDATE bullets SET name = $1, price_per_bullet = $2, amount = $3 WHERE id = $4;",
+    [name, pricePerBullet, amount, id],
+  );
+}
+
+async function updateAccessory(id, { name, type, price, amount }) {
+  await pool.query(
+    "UPDATE accessories SET name = $1, type = $2, price = $3, amount = $4 WHERE id = $5;",
+    [name, type, price, amount, id],
+  );
+}
+
+async function deleteWeapon(id) {
+  await pool.query("DELETE FROM weapons WHERE id = $1;", [id]);
+}
+
+async function deleteBullet(id) {
+  await pool.query("DELETE FROM bullets WHERE id = $1;", [id]);
+}
+
+async function deleteAccessory(id) {
+  await pool.query("DELETE FROM accessories WHERE id = $1;", [id]);
+}
+
 module.exports = {
   getAllWeapons,
   getAllBullets,
@@ -71,4 +104,10 @@ module.exports = {
   getWeaponById,
   getBulletById,
   getAccessoryById,
+  updateWeapon,
+  updateBullet,
+  updateAccessory,
+  deleteWeapon,
+  deleteBullet,
+  deleteAccessory,
 };

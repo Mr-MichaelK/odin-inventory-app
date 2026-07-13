@@ -15,10 +15,19 @@
             { title: "Accessories", route: "/accessories" }
         ], 
     }) %>
+    <% const links = { 'weapon': 'weapons', 'bullet': 'bullets', 'accessory': 'accessories' } %>
+    <a href="/<%= links[category] %>/add" class="btn btn-add">Add New <%= category %></a>
     <ul class="inventory-grid" role="list">
         <% inventoryItems.forEach(function(item) { %>
             <li class="inventory-item">
                 <%- include(`partials/cards/${category}Card`, { item }) %>
+                <div class="card-admin-actions">
+                    <a href="/<%= links[category] %>/edit/<%= item.id %>" class="btn btn-edit">Edit</a>
+                    
+                    <form action="/<%= links[category] %>/delete/<%= item.id %>" method="POST" class="inline-form">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this item?')">Delete</button>
+                    </form>
+                </div>
             </li>
         <% }); %>
     </ul>

@@ -54,8 +54,8 @@
                     </div>
 
                     <div class="admin-actions">
-                        <a href="/bullets/<%= bullet.id %>/edit" class="btn btn-secondary">Modify Records</a>
-                        <form action="/bullets/<%= bullet.id %>/delete" method="POST" class="inline-form">
+                        <a href="/bullets/edit/<%= bullet.id %>" class="btn btn-secondary">Modify Records</a>
+                        <form action="/bullets/delete/<%= bullet.id %>" method="POST" class="inline-form">
                             <button type="submit" class="btn btn-danger" onclick="return confirm('Purge this caliber tier from Shooties supply list?')">
                                 Decommission Item
                             </button>
