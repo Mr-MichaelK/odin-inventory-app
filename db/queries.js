@@ -3,18 +3,41 @@ const Weapon = require("../models/Weapon");
 const Bullet = require("../models/Bullet");
 const Accessory = require("../models/Accessory");
 
-async function getAllWeapons() {
-  const { rows } = await pool.query("SELECT * FROM weapons;");
+async function getAllWeapons(searchTerm) {
+  if (searchTerm) {
+    const { rows } = await pool.query(
+      "SELECT * FROM weapons WHERE name ILIKE $1 ORDER BY id ASC;",
+      [`%${searchTerm}%`],
+    );
+    return Weapon.mapMany(rows);
+  }
+  const { rows } = await pool.query("SELECT * FROM weapons ORDER BY id ASC;");
   return Weapon.mapMany(rows);
 }
 
-async function getAllBullets() {
-  const { rows } = await pool.query("SELECT * FROM bullets;");
+async function getAllBullets(searchTerm) {
+  if (searchTerm) {
+    const { rows } = await pool.query(
+      "SELECT * FROM bullets WHERE name ILIKE $1 ORDER BY id ASC;",
+      [`%${searchTerm}%`],
+    );
+    return Bullet.mapMany(rows);
+  }
+  const { rows } = await pool.query("SELECT * FROM bullets ORDER BY id ASC;");
   return Bullet.mapMany(rows);
 }
 
-async function getAllAccessories() {
-  const { rows } = await pool.query("SELECT * FROM accessories;");
+async function getAllAccessories(searchTerm) {
+  if (searchTerm) {
+    const { rows } = await pool.query(
+      "SELECT * FROM accessories WHERE name ILIKE $1 ORDER BY id ASC;",
+      [`%${searchTerm}%`],
+    );
+    return Accessory.mapMany(rows);
+  }
+  const { rows } = await pool.query(
+    "SELECT * FROM accessories ORDER BY id ASC;",
+  );
   return Accessory.mapMany(rows);
 }
 

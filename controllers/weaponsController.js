@@ -1,11 +1,15 @@
 const db = require("../db/queries");
 
 async function getWeaponsPage(req, res) {
-  const weapons = await db.getAllWeapons();
+  const searchTerm = req.query.search;
+
+  const weapons = await db.getAllWeapons(searchTerm);
+
   res.render("inventory", {
     title: "Weapons",
     category: "weapon",
     inventoryItems: weapons,
+    currentSearch: searchTerm,
   });
 }
 

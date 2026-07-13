@@ -1,11 +1,15 @@
 const db = require("../db/queries");
 
 async function getBulletsPage(req, res) {
-  const bullets = await db.getAllBullets();
+  const searchTerm = req.query.search;
+
+  const bullets = await db.getAllBullets(searchTerm);
+
   res.render("inventory", {
     title: "Bullets",
     category: "bullet",
     inventoryItems: bullets,
+    currentSearch: searchTerm,
   });
 }
 

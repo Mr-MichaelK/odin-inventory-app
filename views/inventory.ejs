@@ -17,6 +17,9 @@
     }) %>
     <% const links = { 'weapon': 'weapons', 'bullet': 'bullets', 'accessory': 'accessories' } %>
     <a href="/<%= links[category] %>/add" class="btn btn-add">Add New <%= category %></a>
+
+    <%- include('partials/search', { category: category }) %>
+    
     <ul class="inventory-grid" role="list">
         <% inventoryItems.forEach(function(item) { %>
             <li class="inventory-item">

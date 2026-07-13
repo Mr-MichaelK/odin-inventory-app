@@ -1,11 +1,15 @@
 const db = require("../db/queries");
 
 async function getAccessoriesPage(req, res) {
-  const accessories = await db.getAllAccessories();
+  const searchTerm = req.query.search;
+
+  const accessories = await db.getAllAccessories(searchTerm);
+
   res.render("inventory", {
     title: "Accessories",
     category: "accessory",
     inventoryItems: accessories,
+    currentSearch: searchTerm,
   });
 }
 
