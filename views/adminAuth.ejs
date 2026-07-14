@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Authorization | Shooties</title>
+</head>
+<body>
+    <%- include('partials/header', { 
+        title: "Authorization Required",
+        links: [
+            { title: "Home", route: "/" },
+            { title: "Weapons", route: "/weapons" }, 
+            { title: "Bullets", route: "/bullets" }, 
+            { title: "Accessories", route: "/accessories" }
+        ], 
+    }) %>
+
+    <main class="main-content">
+        <div class="auth-container">
+            <h2>Clearance Required</h2>
+            <p>You are attempting a destructive or modification operation. Please provide the shop master key.</p>
+            
+            <form action="<%= targetAction %>" method="POST" class="auth-form">
+                
+                <% if (locals.originalBody) { %>
+                    <% Object.keys(originalBody).forEach(key => { %>
+                        <input type="hidden" name="<%= key %>" value="<%= originalBody[key] %>">
+                    <% }) %>
+                <% } %>
+
+                <label for="adminPassword">Master Password:</label>
+                <input type="password" name="adminPassword" id="adminPassword" required placeholder="••••••••" autofocus>
+                
+                <% if (locals.error) { %>
+                    <p class="error-msg" style="color: red;"><%= error %></p>
+                <% } %>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger">Confirm Override</button>
+                    <a href="javascript:history.back()" class="btn btn-secondary">Abort</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
