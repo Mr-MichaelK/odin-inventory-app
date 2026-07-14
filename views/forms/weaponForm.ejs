@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %> | Shooties</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <%- include('../partials/header', { 
-        title: "Shooties: Your Shop, Your Place",
+        title: "Shooties",
         links: [
             { title: "Home", route: "/" },
             { title: "Weapons", route: "/weapons" }, 
@@ -15,23 +16,50 @@
             { title: "Accessories", route: "/accessories" }
         ], 
     }) %>
-    <form action="<%= mode === 'edit' ? '/weapons/edit/' + locals.weapon.id : '/weapons/add' %>" method="POST">        
-        <label for="name">Name:</label>
-        <input type="text" name="name" id="name" placeholder="Weapon Name" value=<%= locals.weapon ? weapon.name : "" %>>
-        <label for="type">Weapon type:</label>
-        <select id="type" name="type">
-            <option value="Pistol">Pistol</option>
-            <option value="Submachine Gun">Submachine Gun</option>
-            <option value="Assault Rifle">Assault Rifle</option>
-            <option value="Shotgun">Shotgun</option>
-            <option value="Sniper Rifle">Sniper Rifle</option>
-        </select>
-        <label for="price">Price:</label>
-        <input type="number" name="price" id="price" value=<%= locals.weapon ? weapon.price : "" %>>
-        <label for="amount">Amount:</label>
-        <input type="number" name="amount" id="amount" value=<%= locals.weapon ? weapon.amount : "" %>>
-        <button type="submit">Submit</button>
-    </form>
+
+    <main class="main-content">
+        <div class="form-container">
+            <h1 class="form-title"><%= title %></h1>
+            <p class="form-subtitle">Update or register weapon metadata in the secure database ledger.</p>
+
+            <form action="<%= mode === 'edit' ? '/weapons/edit/' + locals.weapon.id : '/weapons/add' %>" method="POST" class="tactical-form">        
+                
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" name="name" id="name" placeholder="e.g., M4A1 Carbine" value="<%= locals.weapon ? weapon.name : '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Weapon Type</label>
+                    <select id="type" name="type">
+                        <option value="Pistol" <%= locals.weapon?.type === 'Pistol' ? 'selected' : '' %>>Pistol</option>
+                        <option value="Submachine Gun" <%= locals.weapon?.type === 'Submachine Gun' ? 'selected' : '' %>>Submachine Gun</option>
+                        <option value="Assault Rifle" <%= locals.weapon?.type === 'Assault Rifle' ? 'selected' : '' %>>Assault Rifle</option>
+                        <option value="Shotgun" <%= locals.weapon?.type === 'Shotgun' ? 'selected' : '' %>>Shotgun</option>
+                        <option value="Sniper Rifle" <%= locals.weapon?.type === 'Sniper Rifle' ? 'selected' : '' %>>Sniper Rifle</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Unit Price ($)</label>
+                        <input type="number" name="price" id="price" step="0.01" placeholder="0.00" value="<%= locals.weapon ? weapon.price : '' %>" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Stock Amount</label>
+                        <input type="number" name="amount" id="amount" placeholder="0" value="<%= locals.weapon ? weapon.amount : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-create"><%= mode === 'edit' ? 'Commit Changes' : 'Register Weapon' %></button>
+                    <a href="/weapons" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
     <%- include('../partials/footer') %>
 </body>
 </html>

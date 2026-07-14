@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= title %> | Shooties</title>
+    <link rel="stylesheet" href="/css/style.css">
   </head>
   <body>
     <%- include('partials/header', { 
@@ -15,34 +16,42 @@
             { title: "Accessories", route: "/accessories" }
         ], 
     }) %>
-    <article>
-      <h1>Shooties</h1>
-      <section>
-        <h2>Your Weapon, Your Choice</h2>
-        <p>
-          Whether you want to slap a suppressor on your firearm or buy your
-          favorite weapon accessories, <b>Shooties</b> is here for you.
+    
+    <main class="main-content home-container">
+      <section class="hero-section">
+        <h1 class="hero-title">SHOOTIES</h1>
+        <p class="hero-subtitle">
+          Secure central catalog ledger for elite firearms, high-caliber munitions, and dynamic modular attachments. 
         </p>
+        <div class="hero-actions">
+          <a href="/weapons" class="btn btn-create">Access Registry Manifest</a>
+        </div>
       </section>
 
-      <section>
-        <h2>We Have What You Need</h2>
-        <p>
-          Here at <b>Shooties</b>, you can find whatever weapon your heart
-          desires. Whether it's a weapon, a box of bullets, or some new
-          accessories, <b>Shooties</b> has your back.
-        </p>
-      </section>
+      <article class="info-grid">
+        <section class="info-card">
+          <h2>Modular Attachment Customization</h2>
+          <p>
+            Optimize your handling profiles. From threading custom suppressors onto your firearm's barrel to securing state-of-the-art optics, <b>Shooties</b> bridges the gap between raw hardware and operational precision.
+          </p>
+        </section>
 
-      <section>
-        <h2>Don't Stop Coming By</h2>
-        <p>
-          At <b>Shooties</b>, we get fresh stock every other day. So, pay us a
-          visit every now and then and you might find something that catches
-          your eye.
-        </p>
-      </section>
-    </article>
+        <section class="info-card">
+          <h2>Comprehensive Supply Inventory</h2>
+          <p>
+            A meticulously maintained inventory is a survival guarantee. Whether you are stocking standard-issue sidearms, requisitioning high-performance bulk munition rounds, or updating database records, we provide the ultimate logistics ledger.
+          </p>
+        </section>
+
+        <section class="info-card">
+          <h2>Live Registry Updates</h2>
+          <p>
+            Our physical vault is constantly rotating. Database changes reflect on-shelf inventory availability immediately. Check back frequently as new decommissioned stock and field-ready assets are logged into the system registry.
+          </p>
+        </section>
+      </article>
+    </main>
+
     <%- include('partials/footer') %>
   </body>
 </html>

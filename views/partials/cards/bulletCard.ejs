@@ -1,12 +1,11 @@
-<div class="card bullet-card">
-  <h3><%= item.name %></h3>
+<div class="card-item-tag">Munitions / Round</div>
+<h3 class="card-item-title">
+  <a href="/bullets/<%= item.id %>"><%= item.name %></a>
+</h3>
 
-  <div class="card-details">
-    <p class="price">
-      Per Round: <strong><%= item.getFormattedPrice() %></strong>
-    </p>
-    <p class="stock">Total Count: <span><%= item.amount %> rounds</span></p>
-  </div>
-
-  <a href="/bullets/<%= item.id %>" class="btn btn-view">View Details</a>
+<div class="card-meta-row">
+  <span class="card-meta-price"><%= item.getFormattedPrice() %></span>
+  <span class="card-meta-amount <%= item.amount === 0 ? 'depleted' : '' %>">
+    <%= item.amount %> loose rounds
+  </span>
 </div>

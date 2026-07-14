@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %> | Shooties</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <%- include('../partials/header', { 
-        title: "Shooties: Your Shop, Your Place",
+        title: "Shooties",
         links: [
             { title: "Home", route: "/" },
             { title: "Weapons", route: "/weapons" }, 
@@ -15,22 +16,49 @@
             { title: "Accessories", route: "/accessories" }
         ], 
     }) %>
-    <form action="<%= mode === 'edit' ? '/accessories/edit/' + locals.accessory.id : '/accessories/add' %>" method="POST">        
-        <label for="name">Name:</label>
-        <input type="text" name="name" id="name" placeholder="Accessory Name" value=<%= locals.accessory ? accessory.name : "" %>>
-        <label for="type">Accessory type:</label>
-        <select id="type" name="type">
-            <option value="Optic">Optic</option>
-            <option value="Gear">Gear</option>
-            <option value="Magazine">Magazine</option>
-            <option value="Attachement">Attachement</option>
-        </select>
-        <label for="price">Price:</label>
-        <input type="number" name="price" id="price" value=<%= locals.accessory ? accessory.price : "" %>>
-        <label for="amount">Amount:</label>
-        <input type="number" name="amount" id="amount" value=<%= locals.accessory ? accessory.amount : "" %>>
-        <button type="submit">Submit</button>
-    </form>
+
+    <main class="main-content">
+        <div class="form-container">
+            <h1 class="form-title"><%= title %></h1>
+            <p class="form-subtitle">Update or register modular attachments in the secure database ledger.</p>
+
+            <form action="<%= mode === 'edit' ? '/accessories/edit/' + locals.accessory.id : '/accessories/add' %>" method="POST" class="tactical-form">        
+                
+                <div class="form-group">
+                    <label for="name">Accessory Name</label>
+                    <input type="text" name="name" id="name" placeholder="e.g., Holographic Sight" value="<%= locals.accessory ? accessory.name : '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Attachment Type</label>
+                    <select id="type" name="type">
+                        <option value="Optic" <%= locals.accessory?.type === 'Optic' ? 'selected' : '' %>>Optic</option>
+                        <option value="Gear" <%= locals.accessory?.type === 'Gear' ? 'selected' : '' %>>Gear</option>
+                        <option value="Magazine" <%= locals.accessory?.type === 'Magazine' ? 'selected' : '' %>>Magazine</option>
+                        <option value="Attachment" <%= locals.accessory?.type === 'Attachment' ? 'selected' : '' %>>Attachment</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Unit Price ($)</label>
+                        <input type="number" name="price" id="price" step="0.01" placeholder="0.00" value="<%= locals.accessory ? accessory.price : '' %>" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Stock Amount</label>
+                        <input type="number" name="amount" id="amount" placeholder="0" value="<%= locals.accessory ? accessory.amount : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-create"><%= mode === 'edit' ? 'Commit Changes' : 'Register Accessory' %></button>
+                    <a href="/accessories" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
     <%- include('../partials/footer') %>
 </body>
 </html>
