@@ -24,7 +24,7 @@
             <a href="/<%= links[category] %>/add" class="btn btn-create">+ Stock New Asset</a>
         </header>
 
-        <%- include('partials/search', { category: category }) %>
+        <%- include('partials/search', { category: links[category] }) %>
 
         <ul class="inventory-grid" role="list">
             <% inventoryItems.forEach(function(item) { %>
